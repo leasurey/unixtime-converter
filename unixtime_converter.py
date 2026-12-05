@@ -26,8 +26,12 @@ def ts_to_human(ts: float, show_ms_hint: bool = False) -> str:
 
 def human_to_ts(text: str, use_utc: bool = False) -> str:
     text = text.strip().strip('"').strip("'")
+    if text.endswith(("Z", "z")):
+        text = text[:-1]
+        use_utc = True
     for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d",
-                "%Y/%m/%d %H:%M:%S", "%Y/%m/%d %H:%M", "%Y/%m/%d"):
+                "%Y/%m/%d %H:%M:%S", "%Y/%m/%d %H:%M", "%Y/%m/%d",
+                "%Y-%m-%dT%H:%M:%S", "%Y-%m-%dT%H:%M"):
         try:
             dt = datetime.strptime(text, fmt)
             break

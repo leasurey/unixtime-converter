@@ -22,7 +22,7 @@ python3 unixtime_converter.py --utc "2026-12-05 10:30"
 ## 说明
 
 - 自动识别秒级和毫秒级时间戳（大于 1e11 按毫秒处理，并给出换算提示）。
-- 支持的时间格式：`YYYY-MM-DD [HH:MM[:SS]]` 与 `YYYY/MM/DD [HH:MM[:SS]]`。
+- 支持的时间格式：`YYYY-MM-DD [HH:MM[:SS]]`、`YYYY/MM/DD [HH:MM[:SS]]`，以及 ISO 8601 的 `YYYY-MM-DDTHH:MM[:SS]`。结尾带 `Z` 时按 UTC 解析。
 - 需要本机装有 Python 3.6+，无其他要求。
 
 ## 许可
