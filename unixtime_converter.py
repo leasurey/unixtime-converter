@@ -14,7 +14,7 @@ def ts_to_human(ts: float, show_ms_hint: bool = False) -> str:
     dt_local = datetime.fromtimestamp(ts).astimezone()
     dt_utc = datetime.fromtimestamp(ts, tz=timezone.utc)
     lines = [
-        f"时间戳   : {ts:g}",
+        f"时间戳   : {int(ts) if ts == int(ts) else ts}",
         f"本地时间 : {dt_local:%Y-%m-%d %H:%M:%S %Z%z}",
         f"UTC      : {dt_utc:%Y-%m-%d %H:%M:%S %Z}",
         f"ISO 8601 : {dt_local.isoformat(timespec='seconds')}",
